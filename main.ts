@@ -12,13 +12,13 @@ const out=Buffer.alloc(buf.length*4+64);
 let o=0;
 const dig=new Uint8Array(64);
 const low=b=>b|32;
+const EXT=[101,120,116,101,110,115,105,111,110];
 function extOk(s,e){ // tail buf[s..e), first char letter or #
   let i=s;const b=buf[i];
   if(b===35)i++;
   else if(low(b)===120)i++;
   else if(low(b)===101){
-    if(e-i>=9&&"extension".split("").every((ch,j)=>low(buf[i+j])===ch.charCodeAt(0)))i+=9;
-    else if(e-i>=3&&low(buf[i+1])===120&&low(buf[i+2])===116){i+=3;if(buf[i]===46)i++}
+    if(e-i>=9&&EXT.every((c,j)=>low(buf[i+j])===c))i+=9;    else if(e-i>=3&&low(buf[i+1])===120&&low(buf[i+2])===116){i+=3;if(buf[i]===46)i++}
     else return false;
   }else return false;
   while(i<e&&(buf[i]===32||buf[i]===9))i++;
